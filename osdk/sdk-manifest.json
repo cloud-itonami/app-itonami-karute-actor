@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-karute-actor-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKaruteActor",
+  "ontologySha256": "106c6e2d5cceb1b561f39de6301638e4c66c94743fdb291fbe527e229c6a5f9a",
+  "ontologyMetadataSha256": "39ae28fd63a2269e5d7b0abd3205d32175cf87c95a928d398ae6424a28693a85",
+  "sdkTreeSha256": "312bca6c15520ba71a8bc7fa3cc071126c9d7d7301eaa2f32a9616082708b5e1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e19b65452727c9e136b1625d9387af85676e7f289cb3308fabf5439483f5bd4f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "277381fff63a9f94de7110e81258b62e2ebdd9f3f7d2244f130fce12b41fdebf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b54ff43e145cfa9c13446a72e8a334c895d95823e0fe43d843e9085bbc93db39"
+    },
+    {
+      "path": "sdk/ontology/actions/approveCarePlan.ts",
+      "sha256": "3b9c15b64be0d86bb901dc7192af15f3dbba5ecdea2423220148849642273f7b"
+    },
+    {
+      "path": "sdk/ontology/actions/flagAbnormalObservation.ts",
+      "sha256": "9a9ec94b8a70f2510bf35b1da6c2154834f7033416e5ab923578bc9b464e986c"
+    },
+    {
+      "path": "sdk/ontology/actions/issueMedicationRequest.ts",
+      "sha256": "29fa6e3cf6face13ee86f7e1b50e8927686184bc400d8e5337b8631d622d6d54"
+    },
+    {
+      "path": "sdk/ontology/actions/openHomecareEpisode.ts",
+      "sha256": "2e97028442aaf7c1c5f338fd2ca66112c338ff257b4d09a4e6e0e01b8fd98718"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHomeVisit.ts",
+      "sha256": "baa4bfb4a9c69f3cdf8f7607725b690973b0f9fb84562cb89a7b7167da0c9cf4"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPatientRecord.ts",
+      "sha256": "339171d4a73f640e32cfefaa2a11e1a9184d59c344ad7d4ebde1ee7163ecdf80"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8fe99aa2957be917958c6ff8bf62d2bc55e7ce4271416fb710e7f1c91c1f18b0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "82b55a59d7e28c61f3afa98b109f48897891dac67db9aed48a7b1f3f20b68ece"
+    },
+    {
+      "path": "sdk/ontology/objects/CarePlan.ts",
+      "sha256": "5923b83e5757b3f27e0a5a6d36a9fbc67509a79b6e29f5b7c731772188aad244"
+    },
+    {
+      "path": "sdk/ontology/objects/ClinicalObservation.ts",
+      "sha256": "f8cbf0206e42207e1b01b30db9d032d84ed29df45a9a7d9c5ad8777d25eae466"
+    },
+    {
+      "path": "sdk/ontology/objects/HomeVisit.ts",
+      "sha256": "59e56dc263368475d2794458dabc77f12627a0baf77b1d5f0ccace67ff06615a"
+    },
+    {
+      "path": "sdk/ontology/objects/HomecareEpisode.ts",
+      "sha256": "be23a323257abd7c9c57b3f87271f098ce09afbac95645a2fc2f52d14d9d57ca"
+    },
+    {
+      "path": "sdk/ontology/objects/MedicationRequest.ts",
+      "sha256": "b56738476382cc3651c45276d90e07fa24d221d95c545ce95f804f64d1760a55"
+    },
+    {
+      "path": "sdk/ontology/objects/PatientRecord.ts",
+      "sha256": "76514c01dcc17bf7eda5d65e8253d574f81a32c20ff8486ff88e24a51af8279e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
