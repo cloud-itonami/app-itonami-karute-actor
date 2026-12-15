@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-karute-actor
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.karuteactorhomecare.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-karute-actor")
+  (:iri-base "https://itonami.cloud/ns/karute-actor-homecare#")
+
+  (class :karute-actor-homecare/PatientRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:karute-actor-homecare/DomainGovernedArtifact])
+    (:primary-key :karute-actor-homecare/entityId)
+    (:required [:karute-actor-homecare/entityId :karute-actor-homecare/givenName :karute-actor-homecare/familyName :karute-actor-homecare/dateOfBirth :karute-actor-homecare/registrationTimestamp :karute-actor-homecare/isActive])
+    (:invariant "A PatientRecord must have a unique entityId and non-null givenName and familyName at all times.")
+    (:meaning "governor"))
+
+  (class :karute-actor-homecare/HomecareEpisode
+    (:extends [:kotoba/Resource])
+    (:implements [:karute-actor-homecare/DomainGovernedArtifact])
+    (:primary-key :karute-actor-homecare/entityId)
+    (:required [:karute-actor-homecare/entityId :karute-actor-homecare/episodeStatus :karute-actor-homecare/startTimestamp :karute-actor-homecare/endTimestamp :karute-actor-homecare/caregiverId :karute-actor-homecare/visitCount])
+    (:invariant "A HomecareEpisode's episodeStatus must transition only through the defined state machine: active -> completed or active -> cancelled.")
+    (:meaning "governor"))
+
+  (class :karute-actor-homecare/CarePlan
+    (:extends [:kotoba/Resource])
+    (:implements [:karute-actor-homecare/DomainGovernedArtifact])
+    (:primary-key :karute-actor-homecare/entityId)
+    (:required [:karute-actor-homecare/entityId :karute-actor-homecare/planTitle :karute-actor-homecare/goalCount :karute-actor-homecare/reviewTimestamp :karute-actor-homecare/isApproved :karute-actor-homecare/priorityLevel])
+    (:invariant "A CarePlan cannot have isApproved set to true unless it has at least one associated MedicationRequest or goalCount greater than zero.")
+    (:meaning "governor"))
+
+  (class :karute-actor-homecare/HomeVisit
+    (:extends [:kotoba/Resource])
+    (:implements [:karute-actor-homecare/DomainGovernedArtifact])
+    (:primary-key :karute-actor-homecare/entityId)
+    (:required [:karute-actor-homecare/entityId :karute-actor-homecare/visitTimestamp :karute-actor-homecare/durationMinutes :karute-actor-homecare/visitType :karute-actor-homecare/notesSummary :karute-actor-homecare/isCompleted])
+    (:invariant "A HomeVisit with isCompleted equal to true must have a non-null durationMinutes value.")
+    (:meaning "governor"))
+
+  (class :karute-actor-homecare/MedicationRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:karute-actor-homecare/DomainGovernedArtifact])
+    (:primary-key :karute-actor-homecare/entityId)
+    (:required [:karute-actor-homecare/entityId :karute-actor-homecare/medicationName :karute-actor-homecare/dosageAmount :karute-actor-homecare/frequencyPerDay :karute-actor-homecare/issuedTimestamp :karute-actor-homecare/isDispensed])
+    (:invariant "A ClinicalObservation with isAbnormal equal to true must have a measuredValue that is not null and a recordedTimestamp within the parent Hom")
+    (:meaning "governor"))
+
+  (class :karute-actor-homecare/ClinicalObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:karute-actor-homecare/DomainGovernedArtifact])
+    (:primary-key :karute-actor-homecare/entityId)
+    (:required [:karute-actor-homecare/entityId :karute-actor-homecare/observationType :karute-actor-homecare/measuredValue :karute-actor-homecare/unitOfMeasure :karute-actor-homecare/recordedTimestamp :karute-actor-homecare/isAbnormal])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded clinical observation or vital sign measurement captured during a home visit or encounter."))
+
+  (relation :karute-actor-homecare/patientHasHomecareEpisode
+    (:from :karute-actor-homecare/PatientRecord)
+    (:to :karute-actor-homecare/HomecareEpisode)
+    (:foreign-key :karute-actor-homecare/entityId))
+
+  (relation :karute-actor-homecare/homecareEpisodeHasCarePlan
+    (:from :karute-actor-homecare/HomecareEpisode)
+    (:to :karute-actor-homecare/CarePlan)
+    (:foreign-key :karute-actor-homecare/entityId))
+
+  (relation :karute-actor-homecare/homecareEpisodeHasHomeVisit
+    (:from :karute-actor-homecare/HomecareEpisode)
+    (:to :karute-actor-homecare/HomeVisit)
+    (:foreign-key :karute-actor-homecare/entityId))
+
+  (relation :karute-actor-homecare/carePlanHasMedicationRequest
+    (:from :karute-actor-homecare/CarePlan)
+    (:to :karute-actor-homecare/MedicationRequest)
+    (:foreign-key :karute-actor-homecare/entityId))
+
+  (relation :karute-actor-homecare/homeVisitHasClinicalObservation
+    (:from :karute-actor-homecare/HomeVisit)
+    (:to :karute-actor-homecare/ClinicalObservation)
+    (:foreign-key :karute-actor-homecare/entityId))
+
+  (action :karute-actor-homecare/register-patient-record
+    (:target :karute-actor-homecare/PatientRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new patient record in the ontology with initial registration metadata and activates the record."))
+
+  (action :karute-actor-homecare/open-homecare-episode
+    (:target :karute-actor-homecare/HomecareEpisode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new homecare episode for a patient, assigning a caregiver and setting the start timestamp."))
+
+  (action :karute-actor-homecare/approve-care-plan
+    (:target :karute-actor-homecare/CarePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally approves a care plan, setting the isApproved flag to true and recording the approval timestamp."))
+
+  (action :karute-actor-homecare/record-home-visit
+    (:target :karute-actor-homecare/HomeVisit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a completed home visit with duration, type, and notes summary against the active homecare episode."))
+
+  (action :karute-actor-homecare/issue-medication-request
+    (:target :karute-actor-homecare/MedicationRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new medication request linked to a care plan with dosage, frequency, and issuance details."))
+
+  (action :karute-actor-homecare/flag-abnormal-observation
+    (:target :karute-actor-homecare/ClinicalObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a clinical observation as abnormal, triggering review workflows for the associated care plan."))
+
+)
