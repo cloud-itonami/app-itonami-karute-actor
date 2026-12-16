@@ -14,9 +14,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CarePlan,
   ClinicalObservation,
+  RepositoryAnchor,
   HomecareEpisode,
   HomeVisit,
   MedicationRequest,
+  SekaiShushuDomain,
   PatientRecord,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

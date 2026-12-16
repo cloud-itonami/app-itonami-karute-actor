@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagAbnormalObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,28 +53,28 @@ export namespace flagAbnormalObservation {
       nullable: true;
       type: 'boolean';
     };
-    measuredValue: {
-      displayName: 'MeasuredValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    observationType: {
-      displayName: 'ObservationType';
+    observationCode: {
+      displayName: 'ObservationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    recordedTimestamp: {
-      displayName: 'RecordedTimestamp';
+    observedAt: {
+      displayName: 'ObservedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    unitOfMeasure: {
-      displayName: 'UnitOfMeasure';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,12 +89,26 @@ export namespace flagAbnormalObservation {
       nullable: false;
       type: 'string';
     };
+    valueNumber: {
+      displayName: 'ValueNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    valueUnit: {
+      displayName: 'ValueUnit';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Marks a clinical observation as abnormal, triggering review workflows for the associated care plan.
+   * Marks a clinical observation as abnormal and triggers review workflow.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,23 +121,27 @@ export namespace flagAbnormalObservation {
 
     readonly isAbnormal?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly measuredValue: ActionParam.PrimitiveType<'double'>;
+    readonly observationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly observationType: ActionParam.PrimitiveType<'string'>;
+    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly recordedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly valueNumber: ActionParam.PrimitiveType<'double'>;
+
+    readonly valueUnit: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a clinical observation as abnormal, triggering review workflows for the associated care plan.
+     * Marks a clinical observation as abnormal and triggers review workflow.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagAbnormalObservation.Params,
@@ -132,29 +156,32 @@ export namespace flagAbnormalObservation {
 }
 
 /**
- * Marks a clinical observation as abnormal, triggering review workflows for the associated care plan.
+ * Marks a clinical observation as abnormal and triggers review workflow.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isAbnormal]
- * @param {ActionParam.PrimitiveType<"double">} measuredValue
- * @param {ActionParam.PrimitiveType<"string">} observationType
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordedTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
+ * @param {ActionParam.PrimitiveType<"string">} observationCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} valueNumber
+ * @param {ActionParam.PrimitiveType<"string">} valueUnit
  */
 export interface flagAbnormalObservation extends ActionDefinition<flagAbnormalObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagAbnormalObservation';
-    description: 'Marks a clinical observation as abnormal, triggering review workflows for the associated care plan.';
+    description: 'Marks a clinical observation as abnormal and triggers review workflow.';
     displayName: 'Flag Abnormal Observation';
     modifiedEntities: {
       ClinicalObservation: {

@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PatientRecord } from './PatientRecord.js';
-import type { CarePlan } from './CarePlan.js';
 import type { HomeVisit } from './HomeVisit.js';
+import type { PatientRecord } from './PatientRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +18,34 @@ import type {
 
 export namespace HomecareEpisode {
   export type PropertyKeys =
-    | 'caregiverId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endTimestamp'
+    | 'endDate'
     | 'entityId'
-    | 'episodeStatus'
+    | 'episodeTitle'
     | 'executionMode'
+    | 'governanceMode'
     | 'governanceStatus'
-    | 'startTimestamp'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startDate'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'visitCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly carePlans: CarePlan.ObjectSet;
-    readonly homeVisits: HomeVisit.ObjectSet;
-    readonly patientRecord: $SingleLinkAccessor<PatientRecord>;
+    readonly episode: $SingleLinkAccessor<HomeVisit>;
+    readonly episodes: PatientRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaregiverId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caregiverId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +61,9 @@ export namespace HomecareEpisode {
     /**
      *   property status: active
      *
-     *   display name: 'EndTimestamp'
+     *   display name: 'EndDate'
      */
-    readonly endTimestamp: $PropType['timestamp'] | undefined;
+    readonly endDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,9 +73,9 @@ export namespace HomecareEpisode {
     /**
      *   property status: active
      *
-     *   display name: 'EpisodeStatus'
+     *   display name: 'EpisodeTitle'
      */
-    readonly episodeStatus: $PropType['string'] | undefined;
+    readonly episodeTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +85,39 @@ export namespace HomecareEpisode {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceMode'
+     */
+    readonly governanceMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartTimestamp'
+     *   display name: 'IsActive'
      */
-    readonly startTimestamp: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartDate'
+     */
+    readonly startDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -105,12 +130,6 @@ export namespace HomecareEpisode {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VisitCount'
-     */
-    readonly visitCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +160,7 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
     strictProps: HomecareEpisode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HomecareEpisode';
-    description: 'A bounded episode of homecare delivery, linking a patient to a defined period of service provision.';
+    description: 'A bounded episode of homecare delivery encompassing visits, observations, and medication management.';
     displayName: 'Homecare Episode';
     icon: {
       type: 'blueprint';
@@ -150,15 +169,14 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carePlans: $ObjectMetadata.Link<CarePlan, true>;
-      homeVisits: $ObjectMetadata.Link<HomeVisit, true>;
-      patientRecord: $ObjectMetadata.Link<PatientRecord, false>;
+      episode: $ObjectMetadata.Link<HomeVisit, false>;
+      episodes: $ObjectMetadata.Link<PatientRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +185,9 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CaregiverId'
+       *   display name: 'CanonicalTargetId'
        */
-      caregiverId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +203,9 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndTimestamp'
+       *   display name: 'EndDate'
        */
-      endTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      endDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +215,9 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EpisodeStatus'
+       *   display name: 'EpisodeTitle'
        */
-      episodeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      episodeTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +227,39 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceMode'
+       */
+      governanceMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartTimestamp'
+       *   display name: 'IsActive'
        */
-      startTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartDate'
+       */
+      startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,12 +272,6 @@ export interface HomecareEpisode extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VisitCount'
-       */
-      visitCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.HomecareEpisode';
     status: 'ACTIVE';
