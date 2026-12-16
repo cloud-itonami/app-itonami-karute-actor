@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HomecareEpisode } from './HomecareEpisode.js';
+import type { PatientRecord } from './PatientRecord.js';
+import type { ClinicalObservation } from './ClinicalObservation.js';
 import type { MedicationRequest } from './MedicationRequest.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +19,47 @@ import type {
 
 export namespace CarePlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'createdDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'goalCount'
     | 'governanceStatus'
     | 'isApproved'
+    | 'ontologyVerificationState'
     | 'planTitle'
-    | 'priorityLevel'
-    | 'reviewTimestamp'
+    | 'repositoryAnchorId'
+    | 'reviewDate'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly homecareEpisode: $SingleLinkAccessor<HomecareEpisode>;
-    readonly medicationRequests: MedicationRequest.ObjectSet;
+    readonly carePlan: $SingleLinkAccessor<ClinicalObservation>;
+    readonly carePlanRef3: $SingleLinkAccessor<MedicationRequest>;
+    readonly carePlans: PatientRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedDate'
+     */
+    readonly createdDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +81,6 @@ export namespace CarePlan {
     /**
      *   property status: active
      *
-     *   display name: 'GoalCount'
-     */
-    readonly goalCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -82,21 +93,33 @@ export namespace CarePlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlanTitle'
      */
     readonly planTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priorityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewTimestamp'
+     *   display name: 'ReviewDate'
      */
-    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
+    readonly reviewDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface CarePlan extends $ObjectTypeDefinition {
     strictProps: CarePlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CarePlan';
-    description: 'A structured care plan document outlining the intended care interventions and goals for a patient.';
+    description: 'Structured care plan governing homecare delivery for a patient.';
     displayName: 'Care Plan';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface CarePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      homecareEpisode: $ObjectMetadata.Link<HomecareEpisode, false>;
-      medicationRequests: $ObjectMetadata.Link<MedicationRequest, true>;
+      carePlan: $ObjectMetadata.Link<ClinicalObservation, false>;
+      carePlanRef3: $ObjectMetadata.Link<MedicationRequest, false>;
+      carePlans: $ObjectMetadata.Link<PatientRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +188,21 @@ export interface CarePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedDate'
+       */
+      createdDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +224,6 @@ export interface CarePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GoalCount'
-       */
-      goalCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +236,33 @@ export interface CarePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlanTitle'
        */
       planTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      priorityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewTimestamp'
+       *   display name: 'ReviewDate'
        */
-      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      reviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

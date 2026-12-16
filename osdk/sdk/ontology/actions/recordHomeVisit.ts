@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordHomeVisit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,8 +59,14 @@ export namespace recordHomeVisit {
       nullable: true;
       type: 'boolean';
     };
-    notesSummary: {
-      displayName: 'NotesSummary';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,11 +83,17 @@ export namespace recordHomeVisit {
       nullable: false;
       type: 'string';
     };
-    visitTimestamp: {
-      displayName: 'VisitTimestamp';
+    visitDate: {
+      displayName: 'VisitDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    visitSummary: {
+      displayName: 'VisitSummary';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     visitType: {
       displayName: 'VisitType';
@@ -86,9 +104,11 @@ export namespace recordHomeVisit {
   };
 
   /**
-   * Logs a completed home visit with duration, type, and notes summary against the active homecare episode.
+   * Logs a completed home visit with duration and clinical summary.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationMinutes: ActionParam.PrimitiveType<'integer'>;
@@ -103,13 +123,17 @@ export namespace recordHomeVisit {
 
     readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly notesSummary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly visitTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly visitDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly visitSummary?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly visitType: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +141,7 @@ export namespace recordHomeVisit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a completed home visit with duration, type, and notes summary against the active homecare episode.
+     * Logs a completed home visit with duration and clinical summary.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordHomeVisit.Params,
@@ -132,12 +156,13 @@ export namespace recordHomeVisit {
 }
 
 /**
- * Logs a completed home visit with duration, type, and notes summary against the active homecare episode.
+ * Logs a completed home visit with duration and clinical summary.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} durationMinutes
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,16 +170,18 @@ export namespace recordHomeVisit {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} [notesSummary]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} visitTimestamp
+ * @param {ActionParam.PrimitiveType<"timestamp">} visitDate
+ * @param {ActionParam.PrimitiveType<"string">} [visitSummary]
  * @param {ActionParam.PrimitiveType<"string">} visitType
  */
 export interface recordHomeVisit extends ActionDefinition<recordHomeVisit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordHomeVisit';
-    description: 'Logs a completed home visit with duration, type, and notes summary against the active homecare episode.';
+    description: 'Logs a completed home visit with duration and clinical summary.';
     displayName: 'Record Home Visit';
     modifiedEntities: {
       HomeVisit: {

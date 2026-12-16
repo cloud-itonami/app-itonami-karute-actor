@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { CarePlan } from './CarePlan.js';
 import type { HomecareEpisode } from './HomecareEpisode.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +20,7 @@ import type {
 
 export namespace PatientRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dateOfBirth'
     | 'egressPermitted'
@@ -26,15 +30,26 @@ export namespace PatientRecord {
     | 'givenName'
     | 'governanceStatus'
     | 'isActive'
-    | 'registrationTimestamp'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly homecareEpisodes: HomecareEpisode.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly patient: $SingleLinkAccessor<CarePlan>;
+    readonly patientRef5: $SingleLinkAccessor<HomecareEpisode>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,21 @@ export namespace PatientRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationDate'
+     */
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +164,7 @@ export interface PatientRecord extends $ObjectTypeDefinition {
     strictProps: PatientRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PatientRecord';
-    description: 'A registered patient entity within the homecare system, representing the individual receiving care services.';
+    description: 'Canonical patient identity record with demographic and clinical registration data.';
     displayName: 'Patient Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +173,27 @@ export interface PatientRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      homecareEpisodes: $ObjectMetadata.Link<HomecareEpisode, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      patient: $ObjectMetadata.Link<CarePlan, false>;
+      patientRef5: $ObjectMetadata.Link<HomecareEpisode, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +251,21 @@ export interface PatientRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationDate'
+       */
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

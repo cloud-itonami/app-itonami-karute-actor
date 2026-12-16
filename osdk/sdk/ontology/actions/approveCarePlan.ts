@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveCarePlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    createdDate: {
+      displayName: 'CreatedDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -35,12 +47,6 @@ export namespace approveCarePlan {
       nullable: false;
       type: 'string';
     };
-    goalCount: {
-      displayName: 'GoalCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -53,23 +59,35 @@ export namespace approveCarePlan {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     planTitle: {
       displayName: 'PlanTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    priorityLevel: {
-      displayName: 'PriorityLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reviewTimestamp: {
-      displayName: 'ReviewTimestamp';
+    reviewDate: {
+      displayName: 'ReviewDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    status: {
+      displayName: 'Status';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,14 @@ export namespace approveCarePlan {
   };
 
   /**
-   * Formally approves a care plan, setting the isApproved flag to true and recording the approval timestamp.
+   * Transitions a care plan from draft to active status with governance approval.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly createdDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,17 +119,19 @@ export namespace approveCarePlan {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly goalCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly planTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly priorityLevel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly reviewDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace approveCarePlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Formally approves a care plan, setting the isApproved flag to true and recording the approval timestamp.
+     * Transitions a care plan from draft to active status with governance approval.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveCarePlan.Params,
@@ -132,29 +156,32 @@ export namespace approveCarePlan {
 }
 
 /**
- * Formally approves a care plan, setting the isApproved flag to true and recording the approval timestamp.
+ * Transitions a care plan from draft to active status with governance approval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} goalCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planTitle
- * @param {ActionParam.PrimitiveType<"string">} [priorityLevel]
- * @param {ActionParam.PrimitiveType<"timestamp">} reviewTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewDate]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveCarePlan extends ActionDefinition<approveCarePlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveCarePlan';
-    description: 'Formally approves a care plan, setting the isApproved flag to true and recording the approval timestamp.';
+    description: 'Transitions a care plan from draft to active status with governance approval.';
     displayName: 'Approve Care Plan';
     modifiedEntities: {
       CarePlan: {

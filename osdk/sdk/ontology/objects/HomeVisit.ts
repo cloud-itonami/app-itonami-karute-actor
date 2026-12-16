@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HomecareEpisode } from './HomecareEpisode.js';
-import type { ClinicalObservation } from './ClinicalObservation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace HomeVisit {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationMinutes'
     | 'egressPermitted'
@@ -25,18 +25,25 @@ export namespace HomeVisit {
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
-    | 'notesSummary'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'visitTimestamp'
+    | 'visitDate'
+    | 'visitSummary'
     | 'visitType';
 
   export interface Links {
-    readonly clinicalObservations: ClinicalObservation.ObjectSet;
-    readonly homecareEpisode: $SingleLinkAccessor<HomecareEpisode>;
+    readonly homeVisits: HomecareEpisode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +89,15 @@ export namespace HomeVisit {
     /**
      *   property status: active
      *
-     *   display name: 'NotesSummary'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notesSummary: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,9 +113,15 @@ export namespace HomeVisit {
     /**
      *   property status: active
      *
-     *   display name: 'VisitTimestamp'
+     *   display name: 'VisitDate'
      */
-    readonly visitTimestamp: $PropType['timestamp'] | undefined;
+    readonly visitDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VisitSummary'
+     */
+    readonly visitSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface HomeVisit extends $ObjectTypeDefinition {
     strictProps: HomeVisit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HomeVisit';
-    description: "A record of a single caregiver visit to a patient's residence during a homecare episode.";
+    description: "Record of a clinical visit conducted at the patient's residence.";
     displayName: 'Home Visit';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface HomeVisit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      clinicalObservations: $ObjectMetadata.Link<ClinicalObservation, true>;
-      homecareEpisode: $ObjectMetadata.Link<HomecareEpisode, false>;
+      homeVisits: $ObjectMetadata.Link<HomecareEpisode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +230,15 @@ export interface HomeVisit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NotesSummary'
+       *   display name: 'OntologyVerificationState'
        */
-      notesSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,9 +254,15 @@ export interface HomeVisit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VisitTimestamp'
+       *   display name: 'VisitDate'
        */
-      visitTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      visitDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VisitSummary'
+       */
+      visitSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

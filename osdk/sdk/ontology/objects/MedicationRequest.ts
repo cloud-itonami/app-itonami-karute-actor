@@ -17,24 +17,33 @@ import type {
 
 export namespace MedicationRequest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dosageAmount'
+    | 'dosageUnit'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frequencyPerDay'
     | 'governanceStatus'
     | 'isDispensed'
-    | 'issuedTimestamp'
-    | 'medicationName'
+    | 'issuedAt'
+    | 'medicationCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carePlan: $SingleLinkAccessor<CarePlan>;
+    readonly medicationRequests: CarePlan.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +56,12 @@ export namespace MedicationRequest {
      *   display name: 'DosageAmount'
      */
     readonly dosageAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DosageUnit'
+     */
+    readonly dosageUnit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +83,6 @@ export namespace MedicationRequest {
     /**
      *   property status: active
      *
-     *   display name: 'FrequencyPerDay'
-     */
-    readonly frequencyPerDay: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -86,15 +95,27 @@ export namespace MedicationRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'IssuedAt'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MedicationName'
+     *   display name: 'MedicationCode'
      */
-    readonly medicationName: $PropType['string'] | undefined;
+    readonly medicationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MedicationRequest extends $ObjectTypeDefinition {
     strictProps: MedicationRequest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MedicationRequest';
-    description: "A clinical order for medication dispensing associated with a patient's care plan.";
+    description: 'Prescription or medication order issued under a care plan.';
     displayName: 'Medication Request';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MedicationRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carePlan: $ObjectMetadata.Link<CarePlan, false>;
+      medicationRequests: $ObjectMetadata.Link<CarePlan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +197,12 @@ export interface MedicationRequest extends $ObjectTypeDefinition {
        *   display name: 'DosageAmount'
        */
       dosageAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DosageUnit'
+       */
+      dosageUnit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +224,6 @@ export interface MedicationRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrequencyPerDay'
-       */
-      frequencyPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +236,27 @@ export interface MedicationRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'IssuedAt'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MedicationName'
+       *   display name: 'MedicationCode'
        */
-      medicationName: $PropertyDef<'string', 'nullable', 'single'>;
+      medicationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

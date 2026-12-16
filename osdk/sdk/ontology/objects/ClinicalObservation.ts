@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HomeVisit } from './HomeVisit.js';
+import type { CarePlan } from './CarePlan.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace ClinicalObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAbnormal'
-    | 'measuredValue'
-    | 'observationType'
-    | 'recordedTimestamp'
-    | 'unitOfMeasure'
+    | 'observationCode'
+    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'valueNumber'
+    | 'valueUnit';
 
   export interface Links {
-    readonly homeVisit: $SingleLinkAccessor<HomeVisit>;
+    readonly observations: CarePlan.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,27 @@ export namespace ClinicalObservation {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'ObservationCode'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly observationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationType'
+     *   display name: 'ObservedAt'
      */
-    readonly observationType: $PropType['string'] | undefined;
+    readonly observedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +116,18 @@ export namespace ClinicalObservation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValueNumber'
+     */
+    readonly valueNumber: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValueUnit'
+     */
+    readonly valueUnit: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface ClinicalObservation extends $ObjectTypeDefinition {
     strictProps: ClinicalObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClinicalObservation';
-    description: 'A recorded clinical observation or vital sign measurement captured during a home visit or encounter.';
+    description: 'Point-in-time clinical measurement or finding recorded during care.';
     displayName: 'Clinical Observation';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface ClinicalObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      homeVisit: $ObjectMetadata.Link<HomeVisit, false>;
+      observations: $ObjectMetadata.Link<CarePlan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,27 @@ export interface ClinicalObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'ObservationCode'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      observationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationType'
+       *   display name: 'ObservedAt'
        */
-      observationType: $PropertyDef<'string', 'nullable', 'single'>;
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'RepositoryAnchorId'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +257,18 @@ export interface ClinicalObservation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValueNumber'
+       */
+      valueNumber: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValueUnit'
+       */
+      valueUnit: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ClinicalObservation';
     status: 'ACTIVE';

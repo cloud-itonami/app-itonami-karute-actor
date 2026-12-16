@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-karute-actor-v1",
   "ontologyApiName": "cloudItonamiAppItonamiKaruteActor",
-  "ontologySha256": "106c6e2d5cceb1b561f39de6301638e4c66c94743fdb291fbe527e229c6a5f9a",
-  "ontologyMetadataSha256": "39ae28fd63a2269e5d7b0abd3205d32175cf87c95a928d398ae6424a28693a85",
-  "sdkTreeSha256": "312bca6c15520ba71a8bc7fa3cc071126c9d7d7301eaa2f32a9616082708b5e1",
-  "fileCount": 20,
+  "ontologySha256": "02a91fa1849c2b551ddcaa249fed05cd241f14186b3dc1129020480cd5690448",
+  "ontologyMetadataSha256": "a203c4b422616b023b33fde2a2abcaf3ce219c064447da935afe296240edaefd",
+  "sdkTreeSha256": "836ea4317944095954fd34fee3c15f651369f706c98300cdbbf911c897eae966",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "277381fff63a9f94de7110e81258b62e2ebdd9f3f7d2244f130fce12b41fdebf"
+      "sha256": "cf48c636c3de9dd60394bf7cd78b44ca6f567a5cf358315111da61b558d7f996"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/approveCarePlan.ts",
-      "sha256": "3b9c15b64be0d86bb901dc7192af15f3dbba5ecdea2423220148849642273f7b"
+      "sha256": "c993d82a5f5f82ba17611640c5b1391fbf02ac1731f964976cbd5214d3ef384a"
     },
     {
       "path": "sdk/ontology/actions/flagAbnormalObservation.ts",
-      "sha256": "9a9ec94b8a70f2510bf35b1da6c2154834f7033416e5ab923578bc9b464e986c"
+      "sha256": "f0e83ff72f79bb3297186a2c407242f83fcb9db636dea6ce48ed101d9c05b9b2"
     },
     {
       "path": "sdk/ontology/actions/issueMedicationRequest.ts",
-      "sha256": "29fa6e3cf6face13ee86f7e1b50e8927686184bc400d8e5337b8631d622d6d54"
+      "sha256": "50112093fce7fb9162272c666fecf55302d5b49e11b677faa69b1f0bd8d10c15"
     },
     {
       "path": "sdk/ontology/actions/openHomecareEpisode.ts",
-      "sha256": "2e97028442aaf7c1c5f338fd2ca66112c338ff257b4d09a4e6e0e01b8fd98718"
+      "sha256": "bc63d9c1207f16b9e4b36af4588b6e0f266e3124374fa1748a66d1ddb62e1b5d"
     },
     {
       "path": "sdk/ontology/actions/recordHomeVisit.ts",
-      "sha256": "baa4bfb4a9c69f3cdf8f7607725b690973b0f9fb84562cb89a7b7167da0c9cf4"
+      "sha256": "03eb69d89362049ded3fcbe57a8acde819477398f6e572064661ccabe6d13b02"
     },
     {
       "path": "sdk/ontology/actions/registerPatientRecord.ts",
-      "sha256": "339171d4a73f640e32cfefaa2a11e1a9184d59c344ad7d4ebde1ee7163ecdf80"
+      "sha256": "8010f4c0a0e0fc127dec114f726eb9558f012145368b025bd82f91a260297b22"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "8fe99aa2957be917958c6ff8bf62d2bc55e7ce4271416fb710e7f1c91c1f18b0"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "82b55a59d7e28c61f3afa98b109f48897891dac67db9aed48a7b1f3f20b68ece"
+      "sha256": "5dac9b79a9df8e267b8bb2a1e34ae19374feed2c662fc86f87f1bdb6c47a5e69"
     },
     {
       "path": "sdk/ontology/objects/CarePlan.ts",
-      "sha256": "5923b83e5757b3f27e0a5a6d36a9fbc67509a79b6e29f5b7c731772188aad244"
+      "sha256": "0f1f632246bca67529a0af58d8ecd3a56df973a95afb5144503987b2b4e2ccf0"
     },
     {
       "path": "sdk/ontology/objects/ClinicalObservation.ts",
-      "sha256": "f8cbf0206e42207e1b01b30db9d032d84ed29df45a9a7d9c5ad8777d25eae466"
+      "sha256": "559afd58fdd0021a061526eaff79298d81d8b41eaa4537f12ab623df027b18c3"
     },
     {
       "path": "sdk/ontology/objects/HomeVisit.ts",
-      "sha256": "59e56dc263368475d2794458dabc77f12627a0baf77b1d5f0ccace67ff06615a"
+      "sha256": "7729a7f6e2d06fb86e9047734b2df8877d40cd22df7c85a95e81760618a7d286"
     },
     {
       "path": "sdk/ontology/objects/HomecareEpisode.ts",
-      "sha256": "be23a323257abd7c9c57b3f87271f098ce09afbac95645a2fc2f52d14d9d57ca"
+      "sha256": "b3ddcbefb2cb1dc025c3684669dea99598f5717028f8670cd795a50791212236"
     },
     {
       "path": "sdk/ontology/objects/MedicationRequest.ts",
-      "sha256": "b56738476382cc3651c45276d90e07fa24d221d95c545ce95f804f64d1760a55"
+      "sha256": "6f4c323faace78459d851a9e51ab4b5496f50492b2b8f15190d8fb836e29ec18"
     },
     {
       "path": "sdk/ontology/objects/PatientRecord.ts",
-      "sha256": "76514c01dcc17bf7eda5d65e8253d574f81a32c20ff8486ff88e24a51af8279e"
+      "sha256": "d71d6081787fbaf6d3d1773d343e770d38431e73fa4dd21979c86377ada0a13f"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "e89a5021cd5fd23e3853e362287640902839cbf2b0b0d3aa78015e87e2054c82"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "7a8fb0a11b5b0972dd004b72bbaaa44b36cf2a6db4df9bc3d23b1321a697189c"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-care-plan": {
       "apiName": "approve-care-plan",
-      "description": "Formally approves a care plan, setting the isApproved flag to true and recording the approval timestamp.",
+      "description": "Transitions a care plan from draft to active status with governance approval.",
       "displayName": "Approve Care Plan",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedDate",
           "required": true,
           "typeClasses": []
         },
@@ -65,15 +83,6 @@
             }
           }
         },
-        "goalCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GoalCount",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,6 +127,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "planTitle": {
           "dataType": {
             "type": "string"
@@ -127,21 +145,30 @@
           "required": true,
           "typeClasses": []
         },
-        "priorityLevel": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PriorityLevel",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "reviewTimestamp": {
+        "reviewDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewTimestamp",
+          "displayName": "ReviewDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "flag-abnormal-observation": {
       "apiName": "flag-abnormal-observation",
-      "description": "Marks a clinical observation as abnormal, triggering review workflows for the associated care plan.",
+      "description": "Marks a clinical observation as abnormal and triggers review workflow.",
       "displayName": "Flag Abnormal Observation",
       "operations": [
         {
@@ -178,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,40 +312,40 @@
           "required": false,
           "typeClasses": []
         },
-        "measuredValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MeasuredValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "observationType": {
+        "observationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservationType",
+          "displayName": "ObservationCode",
           "required": true,
           "typeClasses": []
         },
-        "recordedTimestamp": {
+        "observedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RecordedTimestamp",
+          "displayName": "ObservedAt",
           "required": false,
           "typeClasses": []
         },
-        "unitOfMeasure": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "UnitOfMeasure",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -329,6 +365,24 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "valueNumber": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ValueNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "valueUnit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValueUnit",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.flag-abnormal-observation",
@@ -336,7 +390,7 @@
     },
     "issue-medication-request": {
       "apiName": "issue-medication-request",
-      "description": "Creates a new medication request linked to a care plan with dosage, frequency, and issuance details.",
+      "description": "Creates a new medication request linked to an approved care plan.",
       "displayName": "Issue Medication Request",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,6 +423,15 @@
           },
           "description": "",
           "displayName": "DosageAmount",
+          "required": true,
+          "typeClasses": []
+        },
+        "dosageUnit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DosageUnit",
           "required": true,
           "typeClasses": []
         },
@@ -407,15 +479,6 @@
               }
             }
           }
-        },
-        "frequencyPerDay": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FrequencyPerDay",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -461,22 +524,40 @@
           "required": false,
           "typeClasses": []
         },
-        "issuedTimestamp": {
+        "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IssuedTimestamp",
+          "displayName": "IssuedAt",
           "required": false,
           "typeClasses": []
         },
-        "medicationName": {
+        "medicationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MedicationName",
+          "displayName": "MedicationCode",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +584,7 @@
     },
     "open-homecare-episode": {
       "apiName": "open-homecare-episode",
-      "description": "Initiates a new homecare episode for a patient, assigning a caregiver and setting the start timestamp.",
+      "description": "Initiates a new homecare episode for a patient under active governance.",
       "displayName": "Open Homecare Episode",
       "operations": [
         {
@@ -512,12 +593,12 @@
         }
       ],
       "parameters": {
-        "caregiverId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaregiverId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -539,12 +620,12 @@
           "required": true,
           "typeClasses": []
         },
-        "endTimestamp": {
+        "endDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "EndTimestamp",
+          "displayName": "EndDate",
           "required": true,
           "typeClasses": []
         },
@@ -557,12 +638,12 @@
           "required": true,
           "typeClasses": []
         },
-        "episodeStatus": {
+        "episodeTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EpisodeStatus",
+          "displayName": "EpisodeTitle",
           "required": true,
           "typeClasses": []
         },
@@ -592,6 +673,15 @@
               }
             }
           }
+        },
+        "governanceMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceMode",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -628,12 +718,39 @@
             }
           }
         },
-        "startTimestamp": {
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartTimestamp",
+          "displayName": "StartDate",
           "required": true,
           "typeClasses": []
         },
@@ -654,15 +771,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "visitCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "VisitCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.open-homecare-episode",
@@ -670,7 +778,7 @@
     },
     "record-home-visit": {
       "apiName": "record-home-visit",
-      "description": "Logs a completed home visit with duration, type, and notes summary against the active homecare episode.",
+      "description": "Logs a completed home visit with duration and clinical summary.",
       "displayName": "Record Home Visit",
       "operations": [
         {
@@ -679,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,12 +903,21 @@
           "required": false,
           "typeClasses": []
         },
-        "notesSummary": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NotesSummary",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -813,13 +939,22 @@
           "required": true,
           "typeClasses": []
         },
-        "visitTimestamp": {
+        "visitDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VisitTimestamp",
+          "displayName": "VisitDate",
           "required": true,
+          "typeClasses": []
+        },
+        "visitSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VisitSummary",
+          "required": false,
           "typeClasses": []
         },
         "visitType": {
@@ -837,7 +972,7 @@
     },
     "register-patient-record": {
       "apiName": "register-patient-record",
-      "description": "Creates a new patient record in the ontology with initial registration metadata and activates the record.",
+      "description": "Creates a new patient record with validated demographic data.",
       "displayName": "Register Patient Record",
       "operations": [
         {
@@ -846,6 +981,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -971,12 +1115,30 @@
           "required": false,
           "typeClasses": []
         },
-        "registrationTimestamp": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegistrationTimestamp",
+          "displayName": "RegistrationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-karute-actor under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CarePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,19 +1278,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "homecareEpisode",
-          "cardinality": "ONE",
-          "displayName": "homecareEpisode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HomecareEpisode.homecare-episode-has-care-plan.CarePlan",
-          "objectTypeApiName": "HomecareEpisode",
+          "apiName": "carePlans",
+          "cardinality": "MANY",
+          "displayName": "carePlans",
+          "linkTypeRid": "ri.CarePlan.care-plan-for-patient.PatientRecord",
+          "objectTypeApiName": "PatientRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "medicationRequests",
-          "cardinality": "MANY",
-          "displayName": "medicationRequests",
-          "linkTypeRid": "ri.CarePlan.care-plan-has-medication-request.MedicationRequest",
+          "apiName": "carePlan",
+          "cardinality": "ONE",
+          "displayName": "carePlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ClinicalObservation.observation-for-care-plan.CarePlan",
+          "objectTypeApiName": "ClinicalObservation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "carePlanRef3",
+          "cardinality": "ONE",
+          "displayName": "carePlanRef3",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MedicationRequest.medication-request-for-care-plan.CarePlan",
           "objectTypeApiName": "MedicationRequest",
           "status": "ACTIVE"
         }
@@ -1145,7 +1308,7 @@
         "aliases": [],
         "apiName": "CarePlan",
         "datasources": [],
-        "description": "A structured care plan document outlining the intended care interventions and goals for a patient.",
+        "description": "Structured care plan governing homecare delivery for a patient.",
         "displayName": "Care Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1155,12 +1318,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarePlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CarePlan.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedDate",
+            "rid": "ri.CarePlan.createdDate",
             "status": {
               "type": "active"
             },
@@ -1203,18 +1390,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "goalCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GoalCount",
-            "rid": "ri.CarePlan.goalCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1239,6 +1414,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarePlan.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "planTitle": {
             "dataType": {
               "type": "string"
@@ -1251,24 +1438,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "priorityLevel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PriorityLevel",
-            "rid": "ri.CarePlan.priorityLevel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarePlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewTimestamp": {
+          "reviewDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewTimestamp",
-            "rid": "ri.CarePlan.reviewTimestamp",
+            "displayName": "ReviewDate",
+            "rid": "ri.CarePlan.reviewDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.CarePlan.status",
             "status": {
               "type": "active"
             },
@@ -1309,7 +1508,7 @@
     "ClinicalObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1318,12 +1517,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "homeVisit",
-          "cardinality": "ONE",
-          "displayName": "homeVisit",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HomeVisit.home-visit-has-clinical-observation.ClinicalObservation",
-          "objectTypeApiName": "HomeVisit",
+          "apiName": "observations",
+          "cardinality": "MANY",
+          "displayName": "observations",
+          "linkTypeRid": "ri.ClinicalObservation.observation-for-care-plan.CarePlan",
+          "objectTypeApiName": "CarePlan",
           "status": "ACTIVE"
         }
       ],
@@ -1331,7 +1529,7 @@
         "aliases": [],
         "apiName": "ClinicalObservation",
         "datasources": [],
-        "description": "A recorded clinical observation or vital sign measurement captured during a home visit or encounter.",
+        "description": "Point-in-time clinical measurement or finding recorded during care.",
         "displayName": "Clinical Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1341,6 +1539,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClinicalObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1413,48 +1623,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "measuredValue": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MeasuredValue",
-            "rid": "ri.ClinicalObservation.measuredValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "observationType": {
+          "observationCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservationType",
-            "rid": "ri.ClinicalObservation.observationType",
+            "displayName": "ObservationCode",
+            "rid": "ri.ClinicalObservation.observationCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedTimestamp": {
+          "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedTimestamp",
-            "rid": "ri.ClinicalObservation.recordedTimestamp",
+            "displayName": "ObservedAt",
+            "rid": "ri.ClinicalObservation.observedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitOfMeasure": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UnitOfMeasure",
-            "rid": "ri.ClinicalObservation.unitOfMeasure",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClinicalObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClinicalObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1484,6 +1694,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "valueNumber": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ValueNumber",
+            "rid": "ri.ClinicalObservation.valueNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "valueUnit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValueUnit",
+            "rid": "ri.ClinicalObservation.valueUnit",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ClinicalObservation",
@@ -1495,7 +1729,7 @@
     "HomeVisit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1504,20 +1738,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "homecareEpisode",
-          "cardinality": "ONE",
-          "displayName": "homecareEpisode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HomecareEpisode.homecare-episode-has-home-visit.HomeVisit",
-          "objectTypeApiName": "HomecareEpisode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "clinicalObservations",
+          "apiName": "homeVisits",
           "cardinality": "MANY",
-          "displayName": "clinicalObservations",
-          "linkTypeRid": "ri.HomeVisit.home-visit-has-clinical-observation.ClinicalObservation",
-          "objectTypeApiName": "ClinicalObservation",
+          "displayName": "homeVisits",
+          "linkTypeRid": "ri.HomeVisit.home-visit-for-episode.HomecareEpisode",
+          "objectTypeApiName": "HomecareEpisode",
           "status": "ACTIVE"
         }
       ],
@@ -1525,7 +1750,7 @@
         "aliases": [],
         "apiName": "HomeVisit",
         "datasources": [],
-        "description": "A record of a single caregiver visit to a patient's residence during a homecare episode.",
+        "description": "Record of a clinical visit conducted at the patient's residence.",
         "displayName": "Home Visit",
         "icon": {
           "color": "#2D72D2",
@@ -1535,6 +1760,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HomeVisit.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1619,12 +1856,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notesSummary": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NotesSummary",
-            "rid": "ri.HomeVisit.notesSummary",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HomeVisit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HomeVisit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1655,12 +1904,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "visitTimestamp": {
+          "visitDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "VisitTimestamp",
-            "rid": "ri.HomeVisit.visitTimestamp",
+            "displayName": "VisitDate",
+            "rid": "ri.HomeVisit.visitDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "visitSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VisitSummary",
+            "rid": "ri.HomeVisit.visitSummary",
             "status": {
               "type": "active"
             },
@@ -1689,7 +1950,7 @@
     "HomecareEpisode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1698,28 +1959,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "patientRecord",
+          "apiName": "episode",
           "cardinality": "ONE",
-          "displayName": "patientRecord",
+          "displayName": "episode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatientRecord.patient-has-homecare-episode.HomecareEpisode",
-          "objectTypeApiName": "PatientRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "carePlans",
-          "cardinality": "MANY",
-          "displayName": "carePlans",
-          "linkTypeRid": "ri.HomecareEpisode.homecare-episode-has-care-plan.CarePlan",
-          "objectTypeApiName": "CarePlan",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "homeVisits",
-          "cardinality": "MANY",
-          "displayName": "homeVisits",
-          "linkTypeRid": "ri.HomecareEpisode.homecare-episode-has-home-visit.HomeVisit",
+          "linkTypeRid": "ri.HomeVisit.home-visit-for-episode.HomecareEpisode",
           "objectTypeApiName": "HomeVisit",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "episodes",
+          "cardinality": "MANY",
+          "displayName": "episodes",
+          "linkTypeRid": "ri.HomecareEpisode.episode-for-patient.PatientRecord",
+          "objectTypeApiName": "PatientRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1727,7 +1980,7 @@
         "aliases": [],
         "apiName": "HomecareEpisode",
         "datasources": [],
-        "description": "A bounded episode of homecare delivery, linking a patient to a defined period of service provision.",
+        "description": "A bounded episode of homecare delivery encompassing visits, observations, and medication management.",
         "displayName": "Homecare Episode",
         "icon": {
           "color": "#2D72D2",
@@ -1737,12 +1990,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "caregiverId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaregiverId",
-            "rid": "ri.HomecareEpisode.caregiverId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HomecareEpisode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1773,12 +2026,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endTimestamp": {
+          "endDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "EndTimestamp",
-            "rid": "ri.HomecareEpisode.endTimestamp",
+            "displayName": "EndDate",
+            "rid": "ri.HomecareEpisode.endDate",
             "status": {
               "type": "active"
             },
@@ -1797,12 +2050,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "episodeStatus": {
+          "episodeTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EpisodeStatus",
-            "rid": "ri.HomecareEpisode.episodeStatus",
+            "displayName": "EpisodeTitle",
+            "rid": "ri.HomecareEpisode.episodeTitle",
             "status": {
               "type": "active"
             },
@@ -1821,6 +2074,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "governanceMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceMode",
+            "rid": "ri.HomecareEpisode.governanceMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1833,12 +2098,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startTimestamp": {
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.HomecareEpisode.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HomecareEpisode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HomecareEpisode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartTimestamp",
-            "rid": "ri.HomecareEpisode.startTimestamp",
+            "displayName": "StartDate",
+            "rid": "ri.HomecareEpisode.startDate",
             "status": {
               "type": "active"
             },
@@ -1868,18 +2169,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "visitCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VisitCount",
-            "rid": "ri.HomecareEpisode.visitCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HomecareEpisode",
@@ -1891,7 +2180,7 @@
     "MedicationRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1900,11 +2189,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "carePlan",
-          "cardinality": "ONE",
-          "displayName": "carePlan",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CarePlan.care-plan-has-medication-request.MedicationRequest",
+          "apiName": "medicationRequests",
+          "cardinality": "MANY",
+          "displayName": "medicationRequests",
+          "linkTypeRid": "ri.MedicationRequest.medication-request-for-care-plan.CarePlan",
           "objectTypeApiName": "CarePlan",
           "status": "ACTIVE"
         }
@@ -1913,7 +2201,7 @@
         "aliases": [],
         "apiName": "MedicationRequest",
         "datasources": [],
-        "description": "A clinical order for medication dispensing associated with a patient's care plan.",
+        "description": "Prescription or medication order issued under a care plan.",
         "displayName": "Medication Request",
         "icon": {
           "color": "#2D72D2",
@@ -1923,6 +2211,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MedicationRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1941,6 +2241,18 @@
             },
             "displayName": "DosageAmount",
             "rid": "ri.MedicationRequest.dosageAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dosageUnit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DosageUnit",
+            "rid": "ri.MedicationRequest.dosageUnit",
             "status": {
               "type": "active"
             },
@@ -1983,18 +2295,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frequencyPerDay": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FrequencyPerDay",
-            "rid": "ri.MedicationRequest.frequencyPerDay",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2019,24 +2319,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedTimestamp": {
+          "issuedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IssuedTimestamp",
-            "rid": "ri.MedicationRequest.issuedTimestamp",
+            "displayName": "IssuedAt",
+            "rid": "ri.MedicationRequest.issuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "medicationName": {
+          "medicationCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MedicationName",
-            "rid": "ri.MedicationRequest.medicationName",
+            "displayName": "MedicationCode",
+            "rid": "ri.MedicationRequest.medicationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MedicationRequest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MedicationRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2077,7 +2401,7 @@
     "PatientRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2086,11 +2410,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "homecareEpisodes",
-          "cardinality": "MANY",
-          "displayName": "homecareEpisodes",
-          "linkTypeRid": "ri.PatientRecord.patient-has-homecare-episode.HomecareEpisode",
+          "apiName": "patient",
+          "cardinality": "ONE",
+          "displayName": "patient",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CarePlan.care-plan-for-patient.PatientRecord",
+          "objectTypeApiName": "CarePlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "patientRef5",
+          "cardinality": "ONE",
+          "displayName": "patientRef5",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HomecareEpisode.episode-for-patient.PatientRecord",
           "objectTypeApiName": "HomecareEpisode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.karute-actor-homecare-to-repository-anchor.PatientRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.karute-actor-homecare-to-canonical-parent.PatientRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2450,7 @@
         "aliases": [],
         "apiName": "PatientRecord",
         "datasources": [],
-        "description": "A registered patient entity within the homecare system, representing the individual receiving care services.",
+        "description": "Canonical patient identity record with demographic and clinical registration data.",
         "displayName": "Patient Record",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2460,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PatientRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2216,12 +2580,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationTimestamp": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PatientRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegistrationTimestamp",
-            "rid": "ri.PatientRecord.registrationTimestamp",
+            "displayName": "RegistrationDate",
+            "rid": "ri.PatientRecord.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PatientRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "karuteActorHomecareGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "karuteActorHomecareGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.karute-actor-homecare-to-repository-anchor.PatientRecord",
+          "objectTypeApiName": "PatientRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "karuteActorHomecareDomainItems",
+          "cardinality": "MANY",
+          "displayName": "karuteActorHomecareDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.karute-actor-homecare-to-canonical-parent.PatientRecord",
+          "objectTypeApiName": "PatientRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKaruteActor",
-    "description": "A governance ontology for homecare actor operations, care episodes, and clinical record lifecycle management within the Karute platform.",
+    "description": "Governed ontology for homecare patient records, care plans, clinical observations, medication requests, and home visits within the Karute Actor platform.",
     "displayName": "Karute Actor Homecare Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-karute-actor-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

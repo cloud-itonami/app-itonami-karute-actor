@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueMedicationRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace issueMedicationRequest {
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    dosageUnit: {
+      displayName: 'DosageUnit';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,12 +53,6 @@ export namespace issueMedicationRequest {
       nullable: false;
       type: 'string';
     };
-    frequencyPerDay: {
-      displayName: 'FrequencyPerDay';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,16 +65,28 @@ export namespace issueMedicationRequest {
       nullable: true;
       type: 'boolean';
     };
-    issuedTimestamp: {
-      displayName: 'IssuedTimestamp';
+    issuedAt: {
+      displayName: 'IssuedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    medicationName: {
-      displayName: 'MedicationName';
+    medicationCode: {
+      displayName: 'MedicationCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,16 @@ export namespace issueMedicationRequest {
   };
 
   /**
-   * Creates a new medication request linked to a care plan with dosage, frequency, and issuance details.
+   * Creates a new medication request linked to an approved care plan.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly dosageAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly dosageUnit: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +121,17 @@ export namespace issueMedicationRequest {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frequencyPerDay: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isDispensed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly issuedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly medicationName: ActionParam.PrimitiveType<'string'>;
+    readonly medicationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace issueMedicationRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new medication request linked to a care plan with dosage, frequency, and issuance details.
+     * Creates a new medication request linked to an approved care plan.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueMedicationRequest.Params,
@@ -132,29 +156,32 @@ export namespace issueMedicationRequest {
 }
 
 /**
- * Creates a new medication request linked to a care plan with dosage, frequency, and issuance details.
+ * Creates a new medication request linked to an approved care plan.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} dosageAmount
+ * @param {ActionParam.PrimitiveType<"string">} dosageUnit
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} frequencyPerDay
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDispensed]
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} medicationName
+ * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} medicationCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueMedicationRequest extends ActionDefinition<issueMedicationRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueMedicationRequest';
-    description: 'Creates a new medication request linked to a care plan with dosage, frequency, and issuance details.';
+    description: 'Creates a new medication request linked to an approved care plan.';
     displayName: 'Issue Medication Request';
     modifiedEntities: {
       MedicationRequest: {
